@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Resources Center MS LLC — Languages, Interpretation & Events</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #1a2344;
+    --gold: #c9a84c;
+    --cream: #f5f0e8;
+    --white: #ffffff;
+    --text: #2c2c2c;
+    --muted: #7a7a7a;
+    --border: rgba(201,168,76,0.25);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(26,35,68,0.97); backdrop-filter: blur(10px); padding: 0 2.5rem; display: flex; align-items: center; justify-content: space-between; height: 70px; border-bottom: 1px solid rgba(201,168,76,0.2); gap: 1rem; }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--white); letter-spacing: 0.05em; flex-shrink: 0; }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; cursor: pointer; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { background: var(--gold); color: var(--navy) !important; padding: 0.55rem 1.4rem; border-radius: 2px; font-weight: 500 !important; }
+
+  /* LANG SWITCHER */
+  .lang-switcher { position: relative; flex-shrink: 0; }
+  .lang-switcher-btn { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,168,76,0.3); border-radius: 2px; color: rgba(255,255,255,0.85); padding: 0.45rem 0.9rem; font-family: 'DM Sans', sans-serif; font-size: 0.78rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: border-color 0.2s; white-space: nowrap; }
+  .lang-switcher-btn:hover { border-color: var(--gold); background: rgba(201,168,76,0.1); }
+  .lang-switcher-btn .arrow { font-size: 0.6rem; opacity: 0.6; transition: transform 0.2s; }
+  .lang-switcher.open .lang-switcher-btn .arrow { transform: rotate(180deg); }
+  .lang-dropdown { display: none; position: absolute; top: calc(100% + 8px); right: 0; background: #1e2d5a; border: 1px solid rgba(201,168,76,0.2); border-radius: 2px; overflow: hidden; min-width: 160px; box-shadow: 0 8px 30px rgba(0,0,0,0.3); z-index: 200; }
+  .lang-switcher.open .lang-dropdown { display: block; }
+  .lang-dropdown-item { padding: 0.7rem 1rem; font-size: 0.82rem; color: rgba(255,255,255,0.7); cursor: pointer; display: flex; align-items: center; gap: 0.6rem; transition: background 0.15s; }
+  .lang-dropdown-item:hover { background: rgba(201,168,76,0.1); color: var(--white); }
+  .lang-dropdown-item.active { color: var(--gold); background: rgba(201,168,76,0.07); }
+
+  /* HERO */
+  .hero { min-height: 100vh; background: var(--navy); display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 70px 0 0; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 700px; height: 700px; background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%); pointer-events: none; }
+  .hero-text { padding: 5rem 4rem 5rem 7rem; position: relative; z-index: 2; }
+  .hero-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem,4.5vw,5rem); font-weight: 300; color: var(--white); line-height: 1.1; margin-bottom: 1.8rem; }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-subtitle { font-size: 1rem; color: rgba(255,255,255,0.6); line-height: 1.7; max-width: 420px; margin-bottom: 2.5rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--gold); color: var(--navy); padding: 0.9rem 2.2rem; border: none; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: opacity 0.2s, transform 0.2s; display: inline-block; }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--white); padding: 0.9rem 2.2rem; border: 1px solid rgba(255,255,255,0.3); border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-visual { height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; }
+  .scales-icon { width: 300px; height: 300px; opacity: 0.07; position: absolute; }
+  .lang-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 2rem; position: relative; z-index: 2; }
+  .lang-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.15); border-radius: 4px; padding: 1.5rem 1.2rem; text-align: center; transition: border-color 0.3s, background 0.3s; animation: floatIn 0.8s ease both; }
+  .lang-card:nth-child(1){animation-delay:.1s}.lang-card:nth-child(2){animation-delay:.2s}.lang-card:nth-child(3){animation-delay:.3s}.lang-card:nth-child(4){animation-delay:.4s}.lang-card:nth-child(5){animation-delay:.5s;grid-column:span 2}
+  @keyframes floatIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  .lang-card:hover { border-color: rgba(201,168,76,0.5); background: rgba(255,255,255,0.07); }
+  .lang-flag { font-size: 2rem; margin-bottom: 0.5rem; }
+  .lang-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--white); }
+  .lang-label { font-size: 0.7rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.25rem; }
+
+  /* SHARED */
+  .section-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem,3vw,3.2rem); font-weight: 300; line-height: 1.2; margin-bottom: 3.5rem; max-width: 540px; }
+
+  /* SERVICES */
+  .services { padding: 7rem; background: var(--cream); }
+  .services .section-title { color: var(--navy); }
+  .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .service-card { background: var(--white); border: 1px solid rgba(0,0,0,0.07); border-radius: 4px; padding: 2.5rem 2rem; transition: box-shadow 0.3s, transform 0.3s; position: relative; overflow: hidden; }
+  .service-card::after { content:''; position:absolute; bottom:0; left:0; width:100%; height:3px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform 0.3s; }
+  .service-card:hover::after { transform:scaleX(1); }
+  .service-card:hover { box-shadow:0 12px 40px rgba(0,0,0,0.08); transform:translateY(-3px); }
+  .service-icon { font-size: 2rem; margin-bottom: 1.2rem; }
+  .service-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--navy); margin-bottom: 0.8rem; font-weight: 400; }
+  .service-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+  /* TABS */
+  .tabbed-section { background: var(--cream); }
+  .tab-bar { display: flex; border-bottom: 1px solid rgba(26,35,68,0.1); padding: 0 7rem; background: var(--white); position: sticky; top: 70px; z-index: 50; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+  .tab-btn { padding: 1.25rem 0; margin-right: 2.5rem; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: color 0.2s, border-color 0.2s; white-space: nowrap; }
+  .tab-btn:hover { color: var(--navy); }
+  .tab-btn.active { color: var(--navy); border-bottom-color: var(--gold); font-weight: 500; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: tabIn 0.35s ease; }
+  @keyframes tabIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+  /* EVENTS */
+  .events-panel { padding: 7rem; background: var(--navy); position: relative; overflow: hidden; }
+  .events-panel::before { content:''; position:absolute; bottom:-150px; left:-150px; width:500px; height:500px; background:radial-gradient(circle,rgba(201,168,76,0.06) 0%,transparent 70%); pointer-events:none; }
+  .events-panel .section-title { color: var(--white); }
+  .events-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .event-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.15); border-radius: 4px; padding: 2rem 1.8rem; transition: border-color 0.3s, background 0.3s; }
+  .event-card:hover { border-color: rgba(201,168,76,0.45); background: rgba(255,255,255,0.06); }
+  .event-icon { font-size: 2rem; margin-bottom: 1.2rem; }
+  .event-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--white); font-weight: 400; margin-bottom: 0.8rem; }
+  .event-desc { font-size: 0.86rem; color: rgba(255,255,255,0.55); line-height: 1.7; }
+  .events-cta { margin-top: 3rem; text-align: center; }
+  .events-cta p { font-size: 0.88rem; color: rgba(255,255,255,0.45); margin-bottom: 1.5rem; line-height: 1.7; }
+
+  /* DOCUMENT PANEL */
+  .doc-panel { padding: 7rem; background: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+  .doc-info p { font-size: 0.92rem; color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
+  .doc-steps { display: flex; flex-direction: column; gap: 1.2rem; margin-bottom: 2rem; }
+  .doc-step { display: flex; align-items: flex-start; gap: 1rem; }
+  .doc-step-num { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; flex-shrink: 0; margin-top: 2px; }
+  .doc-step-text { font-size: 0.86rem; color: var(--muted); line-height: 1.6; }
+  .doc-step-text strong { color: var(--text); }
+  .accepted-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .type-tag { background: rgba(26,35,68,0.07); border: 1px solid rgba(26,35,68,0.12); border-radius: 2px; padding: 0.3rem 0.7rem; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--navy); text-transform: uppercase; }
+  .doc-form-wrap { background: var(--navy); border-radius: 4px; padding: 2.5rem; border: 1px solid rgba(201,168,76,0.15); }
+  .doc-form-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--white); font-weight: 400; margin-bottom: 0.4rem; }
+  .doc-form-sub { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-bottom: 2rem; }
+
+  /* FORM SHARED */
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+  .form-group label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
+  .form-group input, .form-group select, .form-group textarea { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 2px; padding: 0.75rem 1rem; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 0.88rem; outline: none; transition: border-color 0.2s; width: 100%; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group select option { background: var(--navy); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+
+  /* UPLOAD */
+  .upload-zone { border: 2px dashed rgba(201,168,76,0.3); border-radius: 4px; padding: 2.5rem 1.5rem; text-align: center; cursor: pointer; transition: border-color 0.2s, background 0.2s; position: relative; margin-bottom: 1rem; }
+  .upload-zone:hover, .upload-zone.dragover { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+  .upload-zone.has-file { border-color: rgba(201,168,76,0.6); border-style: solid; }
+  .upload-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .upload-icon { font-size: 2rem; margin-bottom: 0.6rem; }
+  .upload-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--white); margin-bottom: 0.3rem; }
+  .upload-subtitle { font-size: 0.75rem; color: rgba(255,255,255,0.35); margin-bottom: 0.4rem; }
+  .upload-types { font-size: 0.68rem; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; }
+  .file-selected { display: none; align-items: center; gap: 1rem; background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.25); border-radius: 4px; padding: 0.9rem 1.1rem; margin-bottom: 1rem; }
+  .file-selected.visible { display: flex; }
+  .file-icon-lg { font-size: 1.4rem; flex-shrink: 0; }
+  .file-name { font-size: 0.85rem; color: var(--white); font-weight: 500; }
+  .file-size-label { font-size: 0.72rem; color: rgba(255,255,255,0.4); margin-top: 0.15rem; }
+  .file-remove { background: none; border: none; color: rgba(255,255,255,0.3); cursor: pointer; font-size: 1rem; margin-left: auto; transition: color 0.2s; }
+  .file-remove:hover { color: #e05c5c; }
+  .upload-progress { display: none; height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; margin-bottom: 1rem; overflow: hidden; }
+  .upload-progress.visible { display: block; }
+  .progress-bar { height: 100%; background: var(--gold); width: 0%; transition: width 0.3s ease; }
+  .form-submit { width: 100%; background: var(--gold); color: var(--navy); padding: 1rem; border: none; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: opacity 0.2s; }
+  .form-submit:hover { opacity: 0.85; }
+  .form-note { font-size: 0.72rem; color: rgba(255,255,255,0.25); text-align: center; margin-top: 0.8rem; line-height: 1.6; }
+  .doc-success { display: none; text-align: center; padding: 2.5rem 1rem; }
+  .doc-success.visible { display: block; }
+  .success-icon { width: 56px; height: 56px; background: rgba(201,168,76,0.12); border: 1px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin: 0 auto 1.2rem; }
+  .success-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--white); margin-bottom: 0.6rem; }
+  .success-desc { font-size: 0.84rem; color: rgba(255,255,255,0.5); line-height: 1.7; margin-bottom: 1.2rem; }
+  .success-ref { font-size: 0.72rem; color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .btn-another { background: transparent; color: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.15); border-radius: 2px; padding: 0.65rem 1.5rem; font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+  .btn-another:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* BOOKING */
+  .booking { padding: 7rem; background: var(--navy); display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+  .booking-info h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem,3vw,3rem); font-weight: 300; color: var(--white); line-height: 1.2; margin-bottom: 1.5rem; }
+  .booking-info p { color: rgba(255,255,255,0.6); line-height: 1.8; font-size: 0.92rem; margin-bottom: 2rem; }
+  .contact-item { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.07); color: rgba(255,255,255,0.7); font-size: 0.88rem; }
+  .contact-item span:first-child { color: var(--gold); width: 20px; }
+  .intake-form { background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.2); border-radius: 4px; padding: 2.5rem; }
+  .form-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--white); font-weight: 400; margin-bottom: 0.4rem; }
+  .form-subtitle { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-bottom: 2rem; }
+  .intake-submit { width: 100%; background: var(--gold); color: var(--navy); padding: 1rem; border: none; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; margin-top: 0.5rem; transition: opacity 0.2s; }
+  .intake-submit:hover { opacity: 0.85; }
+  .success-msg { display: none; text-align: center; padding: 2rem; color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; }
+
+  /* FOOTER */
+  footer { background: #111927; padding: 3rem 7rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(201,168,76,0.15); }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: rgba(255,255,255,0.6); }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-text { padding: 5rem 2rem 3rem; }
+    .hero-visual { display: none; }
+    .services, .events-panel, .doc-panel, .booking { padding: 4rem 2rem; }
+    .services-grid, .events-grid { grid-template-columns: 1fr; }
+    .doc-panel, .booking { grid-template-columns: 1fr; gap: 3rem; }
+    .tab-bar { padding: 0 2rem; }
+    footer { flex-direction: column; gap: 1rem; padding: 2rem; text-align: center; }
+    .nav-links { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">RC<span>MS</span></div>
+  <ul class="nav-links">
+    <li><a href="#services" data-i18n="nav_services">Services</a></li>
+    <li><a href="#tabs" onclick="switchTab('events')" data-i18n="nav_events">Events</a></li>
+    <li><a href="#tabs" onclick="switchTab('docs')" data-i18n="nav_docs">Submit Document</a></li>
+    <li><a href="#booking" class="nav-cta" data-i18n="nav_cta">Book Now</a></li>
+  </ul>
+  <div class="lang-switcher" id="langSwitcher">
+    <button class="lang-switcher-btn" onclick="toggleLangDropdown()">
+      <span id="current-lang-flag">🇺🇸</span>
+      <span id="current-lang-label">EN</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="lang-dropdown">
+      <div class="lang-dropdown-item active" onclick="setLang('en')">🇺🇸 English</div>
+      <div class="lang-dropdown-item" onclick="setLang('fr')">🇫🇷 Français</div>
+      <div class="lang-dropdown-item" onclick="setLang('ht')">🇭🇹 Kreyòl</div>
+      <div class="lang-dropdown-item" onclick="setLang('es')">🇪🇸 Español</div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow" data-i18n="hero_eyebrow">Languages, Interpretation & Event Services</p>
+    <h1 class="hero-title" data-i18n="hero_title">Bridging<br/>Worlds<br/><em>Through Language</em></h1>
+    <p class="hero-subtitle" data-i18n="hero_subtitle">Professional interpretation, translation, and event planning services in 5 languages. Certified. Confidential. Serving Central Ohio and beyond.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary" data-i18n="hero_cta_primary">Book a Service</a>
+      <a href="#services" class="btn-outline" data-i18n="hero_cta_secondary">See What We Do</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <svg class="scales-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="50" y1="10" x2="50" y2="90" stroke="white" stroke-width="2"/>
+      <line x1="20" y1="25" x2="80" y2="25" stroke="white" stroke-width="2"/>
+      <circle cx="20" cy="40" r="12" stroke="white" stroke-width="2"/>
+      <circle cx="80" cy="40" r="12" stroke="white" stroke-width="2"/>
+      <line x1="20" y1="25" x2="20" y2="40" stroke="white" stroke-width="1.5"/>
+      <line x1="80" y1="25" x2="80" y2="40" stroke="white" stroke-width="1.5"/>
+    </svg>
+    <div class="lang-cards">
+      <div class="lang-card"><div class="lang-flag">🇫🇷</div><div class="lang-name">Français</div><div class="lang-label">French</div></div>
+      <div class="lang-card"><div class="lang-flag">🇭🇹</div><div class="lang-name">Kreyòl</div><div class="lang-label">Haitian Creole</div></div>
+      <div class="lang-card"><div class="lang-flag">🇺🇸</div><div class="lang-name">English</div><div class="lang-label">Primary</div></div>
+      <div class="lang-card"><div class="lang-flag">🌍</div><div class="lang-name">+2 More</div><div class="lang-label">Languages</div></div>
+      <div class="lang-card"><div class="lang-flag">⚖️</div><div class="lang-name">Legal · Medical · Corporate</div><div class="lang-label">Certified Interpretation</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <p class="section-label fade-up" data-i18n="services_label">What We Offer</p>
+  <h2 class="section-title fade-up" data-i18n="services_title">Professional services built for clarity and precision.</h2>
+  <div class="services-grid">
+    <div class="service-card fade-up"><div class="service-icon">⚖️</div><div class="service-title" data-i18n="svc1_title">Legal Interpretation</div><p class="service-desc" data-i18n="svc1_desc">Court proceedings, depositions, attorney-client meetings. Accurate, certified, and confidential.</p></div>
+    <div class="service-card fade-up"><div class="service-icon">🏥</div><div class="service-title" data-i18n="svc2_title">Medical Interpretation</div><p class="service-desc" data-i18n="svc2_desc">Patient consultations, diagnoses, and procedures. Clear communication between providers and patients.</p></div>
+    <div class="service-card fade-up"><div class="service-icon">🏢</div><div class="service-title" data-i18n="svc3_title">Corporate & Business</div><p class="service-desc" data-i18n="svc3_desc">Meetings, conferences, and negotiations across language barriers.</p></div>
+    <div class="service-card fade-up"><div class="service-icon">📄</div><div class="service-title" data-i18n="svc4_title">Document Translation</div><p class="service-desc" data-i18n="svc4_desc">Legal documents, contracts, certificates, and more. Translated accurately and delivered with care.</p></div>
+    <div class="service-card fade-up"><div class="service-icon">🏫</div><div class="service-title" data-i18n="svc5_title">Community & Education</div><p class="service-desc" data-i18n="svc5_desc">School meetings, community events, social services. Every voice heard and understood.</p></div>
+    <div class="service-card fade-up"><div class="service-icon">💻</div><div class="service-title" data-i18n="svc6_title">Remote Interpretation</div><p class="service-desc" data-i18n="svc6_desc">Available via phone or video call. Flexible scheduling across Ohio and beyond.</p></div>
+  </div>
+</section>
+
+<div class="tabbed-section" id="tabs">
+  <div class="tab-bar">
+    <button class="tab-btn active" id="tab-events" onclick="switchTab('events')" data-i18n="tab_events">Event Services</button>
+    <button class="tab-btn" id="tab-docs" onclick="switchTab('docs')" data-i18n="tab_docs">Submit a Document</button>
+  </div>
+
+  <div class="tab-panel active" id="panel-events">
+    <div class="events-panel">
+      <p class="section-label fade-up" data-i18n="events_label">Event Services</p>
+      <h2 class="section-title fade-up" data-i18n="events_title">Full-service event planning rooted in culture and community.</h2>
+      <div class="events-grid">
+        <div class="event-card fade-up"><div class="event-icon">🎉</div><div class="event-title" data-i18n="evt1_title">Cultural Celebrations</div><p class="event-desc" data-i18n="evt1_desc">Haitian Independence events, cultural festivals, and heritage gatherings planned with authenticity and deep community connection.</p></div>
+        <div class="event-card fade-up"><div class="event-icon">🤝</div><div class="event-title" data-i18n="evt2_title">Community Outreach Events</div><p class="event-desc" data-i18n="evt2_desc">Resource fairs, nonprofit events, and community drives. Bridging organizations with the communities they serve.</p></div>
+        <div class="event-card fade-up"><div class="event-icon">🏛️</div><div class="event-title" data-i18n="evt3_title">Church & Religious Events</div><p class="event-desc" data-i18n="evt3_desc">Services, revivals, conferences, and faith-based gatherings. Multilingual coordination for diverse congregations.</p></div>
+        <div class="event-card fade-up"><div class="event-icon">🎓</div><div class="event-title" data-i18n="evt4_title">Educational Seminars</div><p class="event-desc" data-i18n="evt4_desc">Workshops, training sessions, and informational panels with on-site interpretation in multiple languages.</p></div>
+        <div class="event-card fade-up"><div class="event-icon">🎤</div><div class="event-title" data-i18n="evt5_title">Corporate & Professional</div><p class="event-desc" data-i18n="evt5_desc">Conferences, networking events, and multilingual panels. Professional planning with interpretation built in from day one.</p></div>
+        <div class="event-card fade-up"><div class="event-icon">🌟</div><div class="event-title" data-i18n="evt6_title">Private Events</div><p class="event-desc" data-i18n="evt6_desc">Celebrations, galas, and private gatherings. Full coordination from concept to execution with a multilingual touch.</p></div>
+      </div>
+      <div class="events-cta fade-up">
+        <p data-i18n="events_cta_desc">Every event we plan includes the option for on-site interpretation — making your guests feel welcome in their own language.</p>
+        <a href="#booking" class="btn-primary" data-i18n="events_cta_btn">Plan an Event with Us</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="panel-docs">
+    <div class="doc-panel">
+      <div class="doc-info fade-up">
+        <p class="section-label" style="color:var(--gold)" data-i18n="doc_label">Document Translation</p>
+        <h2 class="section-title" style="color:var(--navy);margin-bottom:1.5rem" data-i18n="doc_title">Submit your document for translation.</h2>
+        <p data-i18n="doc_desc">Upload your document and Hans will follow up within 24 hours with a quote and estimated turnaround. No commitment required.</p>
+        <div class="doc-steps" style="margin-top:1.5rem">
+          <div class="doc-step"><div class="doc-step-num">1</div><div class="doc-step-text"><strong data-i18n="doc_step1_title">Fill in your details</strong><br/><span data-i18n="doc_step1_desc">Name, contact info, and language pair needed.</span></div></div>
+          <div class="doc-step"><div class="doc-step-num">2</div><div class="doc-step-text"><strong data-i18n="doc_step2_title">Upload your document</strong><br/><span data-i18n="doc_step2_desc">PDF, Word, image, or text file up to 10MB.</span></div></div>
+          <div class="doc-step"><div class="doc-step-num">3</div><div class="doc-step-text"><strong data-i18n="doc_step3_title">Receive a quote</strong><br/><span data-i18n="doc_step3_desc">Hans responds within 24 hours with pricing and timeline.</span></div></div>
+        </div>
+        <div class="accepted-tags" style="margin-top:1.5rem">
+          <span class="type-tag">PDF</span><span class="type-tag">DOC</span><span class="type-tag">DOCX</span><span class="type-tag">JPG</span><span class="type-tag">PNG</span><span class="type-tag">TXT</span><span class="type-tag">XLSX</span>
+        </div>
+      </div>
+      <div class="doc-form-wrap fade-up">
+        <div id="docFormView">
+          <div class="doc-form-title" data-i18n="doc_form_title">Document Submission</div>
+          <div class="doc-form-sub" data-i18n="doc_form_sub">All fields required — response within 24 hours</div>
+          <form id="docForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="_subject" value="New Document Submission - Resources Center MS LLC"/>
+            <div class="form-row">
+              <div class="form-group"><label data-i18n="form_fname">First Name</label><input type="text" name="first_name" placeholder="Jane" required/></div>
+              <div class="form-group"><label data-i18n="form_lname">Last Name</label><input type="text" name="last_name" placeholder="Doe" required/></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label data-i18n="form_phone">Phone</label><input type="tel" name="phone" placeholder="(614) 000-0000" required/></div>
+              <div class="form-group"><label data-i18n="form_email">Email</label><input type="email" name="email" placeholder="jane@example.com" required/></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label data-i18n="doc_from">Translate From</label><select name="language_from" required><option value="">Select language...</option><option>English</option><option>French</option><option>Haitian Creole</option><option>Spanish</option><option>Other</option></select></div>
+              <div class="form-group"><label data-i18n="doc_to">Translate To</label><select name="language_to" required><option value="">Select language...</option><option>English</option><option>French</option><option>Haitian Creole</option><option>Spanish</option><option>Other</option></select></div>
+            </div>
+            <div class="form-group"><label data-i18n="form_notes">Notes</label><textarea name="notes" placeholder="Any context, urgency, or special requirements..."></textarea></div>
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" name="document" id="fileInput" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt,.xlsx" onchange="handleFileSelect(this)"/>
+              <div class="upload-icon">📎</div>
+              <div class="upload-title" data-i18n="upload_title">Drop your file here</div>
+              <div class="upload-subtitle" data-i18n="upload_sub">or click to browse</div>
+              <div class="upload-types">PDF · DOC · DOCX · JPG · PNG · TXT</div>
+            </div>
+            <div class="file-selected" id="fileSelected">
+              <div class="file-icon-lg" id="fileIcon">📄</div>
+              <div style="flex:1"><div class="file-name" id="fileName"></div><div class="file-size-label" id="fileSize"></div></div>
+              <button type="button" class="file-remove" onclick="removeFile()">✕</button>
+            </div>
+            <div class="upload-progress" id="uploadProgress"><div class="progress-bar" id="progressBar"></div></div>
+            <button type="submit" class="form-submit" id="docSubmitBtn" data-i18n="doc_submit">Send Document</button>
+            <p class="form-note" data-i18n="doc_note">Your document is sent directly and securely to Hans. It will not be stored or shared with any third party.</p>
+          </form>
+        </div>
+        <div class="doc-success" id="docSuccess">
+          <div class="success-icon">✓</div>
+          <div class="success-title" data-i18n="doc_success_title">Document Received</div>
+          <p class="success-desc" data-i18n="doc_success_desc">Your document has been sent to Hans. Expect a response within 24 hours.</p>
+          <div class="success-ref" id="docRef">REF: RCMS-DOC-XXXXXX</div>
+          <button class="btn-another" onclick="resetDocForm()" data-i18n="doc_submit_another">Submit Another</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="booking" id="booking">
+  <div class="booking-info fade-up">
+    <p class="section-label" style="color:var(--gold)" data-i18n="booking_label">Get Started</p>
+    <h2 data-i18n="booking_title">Request a Service</h2>
+    <p data-i18n="booking_desc">Fill out the intake form and Hans will follow up within 24 hours to confirm availability, discuss your needs, and process payment before your appointment.</p>
+    <div class="contact-item"><span>📞</span><span>614-378-2874</span></div>
+    <div class="contact-item"><span>✉️</span><span>rsourcesmult@gmail.com</span></div>
+    <div class="contact-item"><span>📍</span><span>1313 E. Broad St, Columbus, OH</span></div>
+  </div>
+  <div class="intake-form fade-up">
+    <div class="form-title" data-i18n="form_title">Service Request</div>
+    <div class="form-subtitle" data-i18n="form_subtitle">All fields required — response within 24 hours</div>
+    <form id="intakeForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+      <input type="hidden" name="_subject" value="New Service Request - Resources Center MS LLC"/>
+      <div class="form-row">
+        <div class="form-group"><label data-i18n="form_fname">First Name</label><input type="text" name="first_name" placeholder="Jane" required/></div>
+        <div class="form-group"><label data-i18n="form_lname">Last Name</label><input type="text" name="last_name" placeholder="Doe" required/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label data-i18n="form_phone">Phone</label><input type="tel" name="phone" placeholder="(614) 000-0000" required/></div>
+        <div class="form-group"><label data-i18n="form_email">Email</label><input type="email" name="email" placeholder="jane@example.com" required/></div>
+      </div>
+      <div class="form-group">
+        <label data-i18n="form_service">Type of Service</label>
+        <select name="service_type" required>
+          <option value="">Select a service...</option>
+          <option>Legal Interpretation</option><option>Medical Interpretation</option>
+          <option>Corporate & Business</option><option>Document Translation</option>
+          <option>Community & Education</option><option>Remote Interpretation</option>
+          <option>Cultural Celebration</option><option>Community Outreach Event</option>
+          <option>Church & Religious Event</option><option>Educational Seminar</option>
+          <option>Corporate & Professional Event</option><option>Private Event</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label data-i18n="form_lang">Language Needed</label><select name="language" required><option value="">Select language...</option><option>French</option><option>Haitian Creole</option><option>Spanish</option><option>Other (specify in notes)</option></select></div>
+        <div class="form-group"><label data-i18n="form_date">Preferred Date</label><input type="date" name="preferred_date" required/></div>
+      </div>
+      <div class="form-group"><label data-i18n="form_format">In-Person or Remote?</label><select name="format" required><option value="">Select format...</option><option>In-Person</option><option>Remote (Video)</option><option>Remote (Phone)</option></select></div>
+      <div class="form-group"><label data-i18n="form_notes">Additional Notes</label><textarea name="notes" placeholder="Describe your situation, estimated duration, location, or any other relevant details..."></textarea></div>
+      <button type="submit" class="intake-submit" id="intakeSubmitBtn" data-i18n="form_submit">Submit Request</button>
+      <div class="success-msg" id="intakeSuccess">Request received. Hans will be in touch within 24 hours.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Resources Center <span>MS LLC</span></div>
+  <div class="footer-copy" data-i18n="footer_copy">Languages, Interpretation & Events · Columbus, Ohio</div>
+</footer>
+
+<script>
+const T = {
+  en: {
+    nav_services:"Services", nav_events:"Events", nav_docs:"Submit Document", nav_cta:"Book Now",
+    tab_events:"Event Services", tab_docs:"Submit a Document",
+    hero_eyebrow:"Languages, Interpretation & Event Services",
+    hero_title:"Bridging<br/>Worlds<br/><em>Through Language</em>",
+    hero_subtitle:"Professional interpretation, translation, and event planning in 5 languages. Certified. Confidential. Serving Central Ohio and beyond.",
+    hero_cta_primary:"Book a Service", hero_cta_secondary:"See What We Do",
+    services_label:"What We Offer", services_title:"Professional services built for clarity and precision.",
+    svc1_title:"Legal Interpretation", svc1_desc:"Court proceedings, depositions, attorney-client meetings. Accurate, certified, and confidential.",
+    svc2_title:"Medical Interpretation", svc2_desc:"Patient consultations, diagnoses, and procedures. Clear communication between providers and patients.",
+    svc3_title:"Corporate & Business", svc3_desc:"Meetings, conferences, and negotiations across language barriers.",
+    svc4_title:"Document Translation", svc4_desc:"Legal documents, contracts, certificates, and more. Translated accurately and delivered with care.",
+    svc5_title:"Community & Education", svc5_desc:"School meetings, community events, social services. Every voice heard and understood.",
+    svc6_title:"Remote Interpretation", svc6_desc:"Available via phone or video call. Flexible scheduling across Ohio and beyond.",
+    events_label:"Event Services", events_title:"Full-service event planning rooted in culture and community.",
+    evt1_title:"Cultural Celebrations", evt1_desc:"Haitian Independence events, cultural festivals, and heritage gatherings planned with authenticity and deep community connection.",
+    evt2_title:"Community Outreach Events", evt2_desc:"Resource fairs, nonprofit events, and community drives. Bridging organizations with the communities they serve.",
+    evt3_title:"Church & Religious Events", evt3_desc:"Services, revivals, conferences, and faith-based gatherings. Multilingual coordination for diverse congregations.",
+    evt4_title:"Educational Seminars", evt4_desc:"Workshops, training sessions, and informational panels with on-site interpretation in multiple languages.",
+    evt5_title:"Corporate & Professional", evt5_desc:"Conferences, networking events, and multilingual panels. Professional planning with interpretation built in.",
+    evt6_title:"Private Events", evt6_desc:"Celebrations, galas, and private gatherings. Full coordination from concept to execution.",
+    events_cta_desc:"Every event we plan includes the option for on-site interpretation — making your guests feel welcome in their own language.",
+    events_cta_btn:"Plan an Event with Us",
+    doc_label:"Document Translation", doc_title:"Submit your document for translation.",
+    doc_desc:"Upload your document and Hans will follow up within 24 hours with a quote and estimated turnaround. No commitment required.",
+    doc_step1_title:"Fill in your details", doc_step1_desc:"Name, contact info, and language pair needed.",
+    doc_step2_title:"Upload your document", doc_step2_desc:"PDF, Word, image, or text file up to 10MB.",
+    doc_step3_title:"Receive a quote", doc_step3_desc:"Hans responds within 24 hours with pricing and timeline.",
+    doc_form_title:"Document Submission", doc_form_sub:"All fields required — response within 24 hours",
+    doc_from:"Translate From", doc_to:"Translate To",
+    upload_title:"Drop your file here", upload_sub:"or click to browse",
+    doc_submit:"Send Document", doc_note:"Your document is sent directly and securely to Hans.",
+    doc_success_title:"Document Received", doc_success_desc:"Your document has been sent to Hans. Expect a response within 24 hours.",
+    doc_submit_another:"Submit Another",
+    booking_label:"Get Started", booking_title:"Request a Service",
+    booking_desc:"Fill out the intake form and Hans will follow up within 24 hours to confirm availability, discuss your needs, and process payment.",
+    form_title:"Service Request", form_subtitle:"All fields required — response within 24 hours",
+    form_fname:"First Name", form_lname:"Last Name", form_phone:"Phone", form_email:"Email",
+    form_service:"Type of Service", form_lang:"Language Needed", form_date:"Preferred Date",
+    form_format:"In-Person or Remote?", form_notes:"Additional Notes", form_submit:"Submit Request",
+    footer_copy:"Languages, Interpretation & Events · Columbus, Ohio"
+  },
+  fr: {
+    nav_services:"Services", nav_events:"Événements", nav_docs:"Soumettre un document", nav_cta:"Réserver",
+    tab_events:"Services événementiels", tab_docs:"Soumettre un document",
+    hero_eyebrow:"Services de langues, d'interprétation et d'événements",
+    hero_title:"Relier<br/>les Mondes<br/><em>Par le Langage</em>",
+    hero_subtitle:"Services professionnels d'interprétation, de traduction et de planification en 5 langues. Certifié. Confidentiel.",
+    hero_cta_primary:"Réserver un service", hero_cta_secondary:"Voir ce que nous faisons",
+    services_label:"Ce que nous offrons", services_title:"Des services professionnels axés sur la clarté et la précision.",
+    svc1_title:"Interprétation juridique", svc1_desc:"Procédures judiciaires, dépositions, réunions avocat-client. Précise, certifiée et confidentielle.",
+    svc2_title:"Interprétation médicale", svc2_desc:"Consultations, diagnostics et procédures. Communication claire entre prestataires et patients.",
+    svc3_title:"Entreprise et affaires", svc3_desc:"Réunions, conférences et négociations par-delà les barrières linguistiques.",
+    svc4_title:"Traduction de documents", svc4_desc:"Documents juridiques, contrats, certificats. Traduits avec précision.",
+    svc5_title:"Communauté et éducation", svc5_desc:"Réunions scolaires, événements communautaires. Chaque voix entendue.",
+    svc6_title:"Interprétation à distance", svc6_desc:"Par téléphone ou vidéo. Horaires flexibles pour tous.",
+    events_label:"Services événementiels", events_title:"Planification d'événements ancrée dans la culture et la communauté.",
+    evt1_title:"Célébrations culturelles", evt1_desc:"Fêtes de l'indépendance haïtienne, festivals culturels et rassemblements patrimoniaux.",
+    evt2_title:"Événements communautaires", evt2_desc:"Foires de ressources, événements à but non lucratif et collectes communautaires.",
+    evt3_title:"Événements religieux", evt3_desc:"Services, réveil, conférences et rassemblements de foi. Coordination multilingue.",
+    evt4_title:"Séminaires éducatifs", evt4_desc:"Ateliers, formations et panels avec interprétation sur site.",
+    evt5_title:"Événements corporatifs", evt5_desc:"Conférences, réseautage et panels multilingues. Planification professionnelle.",
+    evt6_title:"Événements privés", evt6_desc:"Célébrations, galas et rassemblements privés. Coordination complète.",
+    events_cta_desc:"Chaque événement que nous planifions inclut l'option d'interprétation sur place.",
+    events_cta_btn:"Planifier un événement",
+    doc_label:"Traduction de documents", doc_title:"Soumettez votre document pour traduction.",
+    doc_desc:"Téléchargez votre document et Hans vous répondra dans les 24 heures avec un devis.",
+    doc_step1_title:"Remplissez vos coordonnées", doc_step1_desc:"Nom, contact et paire de langues requise.",
+    doc_step2_title:"Téléchargez votre document", doc_step2_desc:"PDF, Word, image ou fichier texte jusqu'à 10 Mo.",
+    doc_step3_title:"Recevez un devis", doc_step3_desc:"Hans répondra dans les 24 heures avec le prix et le délai.",
+    doc_form_title:"Soumission de document", doc_form_sub:"Tous les champs requis — réponse dans 24 heures",
+    doc_from:"Traduire de", doc_to:"Traduire en",
+    upload_title:"Déposez votre fichier ici", upload_sub:"ou cliquez pour parcourir",
+    doc_submit:"Envoyer le document", doc_note:"Votre document est envoyé directement et en toute sécurité à Hans.",
+    doc_success_title:"Document reçu", doc_success_desc:"Votre document a été envoyé à Hans. Attendez une réponse dans les 24 heures.",
+    doc_submit_another:"Soumettre un autre",
+    booking_label:"Commencer", booking_title:"Demander un service",
+    booking_desc:"Remplissez le formulaire et Hans vous contactera dans les 24 heures.",
+    form_title:"Demande de service", form_subtitle:"Tous les champs requis — réponse dans 24 heures",
+    form_fname:"Prénom", form_lname:"Nom", form_phone:"Téléphone", form_email:"Courriel",
+    form_service:"Type de service", form_lang:"Langue requise", form_date:"Date préférée",
+    form_format:"En personne ou à distance?", form_notes:"Notes supplémentaires", form_submit:"Soumettre",
+    footer_copy:"Langues, Interprétation & Événements · Columbus, Ohio"
+  },
+  ht: {
+    nav_services:"Sèvis", nav_events:"Evènman", nav_docs:"Soumèt dokiman", nav_cta:"Rezève",
+    tab_events:"Sèvis evènman", tab_docs:"Soumèt yon dokiman",
+    hero_eyebrow:"Sèvis Lang, Entèpretasyon ak Evènman",
+    hero_title:"Konekte<br/>Monn yo<br/><em>Pa Mwayen Lang</em>",
+    hero_subtitle:"Sèvis entèpretasyon, tradiksyon ak planifikasyon evènman pwofesyonèl nan 5 lang. Sètifye. Konfidansyèl.",
+    hero_cta_primary:"Rezève yon sèvis", hero_cta_secondary:"Wè sa nou fè",
+    services_label:"Sa nou ofri", services_title:"Sèvis pwofesyonèl ki bati sou klète ak presizyon.",
+    svc1_title:"Entèpretasyon legal", svc1_desc:"Pwosedi tribinal, depozisyon, reyinyon avoka-kliyan. Egzak, sètifye ak konfidansyèl.",
+    svc2_title:"Entèpretasyon medikal", svc2_desc:"Konsiltasyon pasyan, dyagnostik ak pwosedi. Kominikasyon klè ant founisè ak pasyan.",
+    svc3_title:"Antrepriz ak biznis", svc3_desc:"Reyinyon, konferans ak negosyasyon atravè baryè lang.",
+    svc4_title:"Tradiksyon dokiman", svc4_desc:"Dokiman legal, kontra, sètifika ak plis. Tradui ak presizyon.",
+    svc5_title:"Kominotè ak edikasyon", svc5_desc:"Reyinyon lekòl, evènman kominotè. Chak vwa tande.",
+    svc6_title:"Entèpretasyon adistans", svc6_desc:"Disponib pa telefòn oswa videyo. Orè fleksib pou tout moun.",
+    events_label:"Sèvis evènman", events_title:"Planifikasyon evènman ki anrasinen nan kilti ak kominote.",
+    evt1_title:"Fèt kiltirèl", evt1_desc:"Fèt Endepandans Ayiti, festival kiltirèl ak rasanbleman patrimwàn.",
+    evt2_title:"Evènman kominotè", evt2_desc:"Fwa resous, evènman san bi likratif ak kolèkt kominotè.",
+    evt3_title:"Evènman legliz ak relijyon", evt3_desc:"Sèvis, revi, konferans ak rasanbleman lafwa. Kowòdinasyon miltilingwèl.",
+    evt4_title:"Seminè edikasyonèl", evt4_desc:"Atelye, sesyon fòmasyon ak panel ak entèpretasyon sou plas.",
+    evt5_title:"Evènman korporatif", evt5_desc:"Konferans, rezo ak panel miltilingwèl. Planifikasyon pwofesyonèl.",
+    evt6_title:"Evènman prive", evt6_desc:"Fèt, gala ak rasanbleman prive. Kowòdinasyon konplè.",
+    events_cta_desc:"Chak evènman nou planifye gen opsyon entèpretasyon sou plas.",
+    events_cta_btn:"Planifye yon evènman",
+    doc_label:"Tradiksyon dokiman", doc_title:"Soumèt dokiman ou pou tradiksyon.",
+    doc_desc:"Telechaje dokiman ou epi Hans ap reponn nan 24 èdtan ak yon estimasyon.",
+    doc_step1_title:"Ranpli enfòmasyon ou", doc_step1_desc:"Non, kontakt ak pè lang nesesè.",
+    doc_step2_title:"Telechaje dokiman ou", doc_step2_desc:"PDF, Word, imaj oswa fichye tèks jiska 10MB.",
+    doc_step3_title:"Resevwa yon estimasyon", doc_step3_desc:"Hans ap reponn nan 24 èdtan ak pri ak delè.",
+    doc_form_title:"Soumisyon dokiman", doc_form_sub:"Tout chan obligatwa — repons nan 24 èdtan",
+    doc_from:"Tradui soti", doc_to:"Tradui nan",
+    upload_title:"Depoze fichye ou isit la", upload_sub:"oswa klike pou navige",
+    doc_submit:"Voye dokiman", doc_note:"Dokiman ou voye dirèkteman ak sekirite bay Hans.",
+    doc_success_title:"Dokiman resevwa", doc_success_desc:"Dokiman ou te voye bay Hans. Tann yon repons nan 24 èdtan.",
+    doc_submit_another:"Soumèt yon lòt",
+    booking_label:"Kòmanse", booking_title:"Mande yon sèvis",
+    booking_desc:"Ranpli fòm lan epi Hans ap kontakte ou nan 24 èdtan.",
+    form_title:"Demann sèvis", form_subtitle:"Tout chan obligatwa — repons nan 24 èdtan",
+    form_fname:"Prenon", form_lname:"Siyati", form_phone:"Telefòn", form_email:"Imèl",
+    form_service:"Tip sèvis", form_lang:"Lang ki nesesè", form_date:"Dat prefere",
+    form_format:"An pèsòn oswa adistans?", form_notes:"Nòt adisyonèl", form_submit:"Soumèt demann",
+    footer_copy:"Lang, Entèpretasyon & Evènman · Columbus, Ohio"
+  },
+  es: {
+    nav_services:"Servicios", nav_events:"Eventos", nav_docs:"Enviar documento", nav_cta:"Reservar",
+    tab_events:"Servicios de eventos", tab_docs:"Enviar un documento",
+    hero_eyebrow:"Servicios de idiomas, interpretación y eventos",
+    hero_title:"Uniendo<br/>Mundos<br/><em>A Través del Idioma</em>",
+    hero_subtitle:"Servicios profesionales de interpretación, traducción y planificación de eventos en 5 idiomas. Certificado. Confidencial.",
+    hero_cta_primary:"Reservar un servicio", hero_cta_secondary:"Ver lo que hacemos",
+    services_label:"Lo que ofrecemos", services_title:"Servicios profesionales construidos para la claridad y la precisión.",
+    svc1_title:"Interpretación legal", svc1_desc:"Procedimientos judiciales, deposiciones, reuniones abogado-cliente. Precisa, certificada y confidencial.",
+    svc2_title:"Interpretación médica", svc2_desc:"Consultas de pacientes, diagnósticos y procedimientos. Comunicación clara.",
+    svc3_title:"Empresarial y corporativo", svc3_desc:"Reuniones, conferencias y negociaciones a través de las barreras del idioma.",
+    svc4_title:"Traducción de documentos", svc4_desc:"Documentos legales, contratos, certificados y más. Traducidos con precisión.",
+    svc5_title:"Comunidad y educación", svc5_desc:"Reuniones escolares, eventos comunitarios. Cada voz escuchada.",
+    svc6_title:"Interpretación remota", svc6_desc:"Disponible por teléfono o videollamada. Horario flexible.",
+    events_label:"Servicios de eventos", events_title:"Planificación de eventos arraigada en la cultura y la comunidad.",
+    evt1_title:"Celebraciones culturales", evt1_desc:"Eventos de independencia haitiana, festivales culturales y reuniones patrimoniales.",
+    evt2_title:"Eventos comunitarios", evt2_desc:"Ferias de recursos, eventos sin fines de lucro e iniciativas comunitarias.",
+    evt3_title:"Eventos religiosos", evt3_desc:"Servicios, avivamientos, conferencias y reuniones de fe. Coordinación multilingüe.",
+    evt4_title:"Seminarios educativos", evt4_desc:"Talleres, capacitaciones y paneles con interpretación in situ.",
+    evt5_title:"Corporativo y profesional", evt5_desc:"Conferencias, redes y paneles multilingües. Planificación profesional.",
+    evt6_title:"Eventos privados", evt6_desc:"Celebraciones, galas y reuniones privadas. Coordinación completa.",
+    events_cta_desc:"Cada evento que planificamos incluye la opción de interpretación in situ.",
+    events_cta_btn:"Planificar un evento",
+    doc_label:"Traducción de documentos", doc_title:"Envíe su documento para traducción.",
+    doc_desc:"Suba su documento y Hans responderá en 24 horas con una cotización.",
+    doc_step1_title:"Complete sus datos", doc_step1_desc:"Nombre, contacto y par de idiomas necesario.",
+    doc_step2_title:"Suba su documento", doc_step2_desc:"PDF, Word, imagen o archivo de texto hasta 10MB.",
+    doc_step3_title:"Reciba una cotización", doc_step3_desc:"Hans responderá en 24 horas con precio y plazo.",
+    doc_form_title:"Envío de documento", doc_form_sub:"Todos los campos obligatorios — respuesta en 24 horas",
+    doc_from:"Traducir desde", doc_to:"Traducir a",
+    upload_title:"Suelte su archivo aquí", upload_sub:"o haga clic para buscar",
+    doc_submit:"Enviar documento", doc_note:"Su documento se envía directa y seguramente a Hans.",
+    doc_success_title:"Documento recibido", doc_success_desc:"Su documento fue enviado a Hans. Espere una respuesta en 24 horas.",
+    doc_submit_another:"Enviar otro",
+    booking_label:"Comenzar", booking_title:"Solicitar un servicio",
+    booking_desc:"Complete el formulario y Hans se comunicará en 24 horas.",
+    form_title:"Solicitud de servicio", form_subtitle:"Todos los campos obligatorios — respuesta en 24 horas",
+    form_fname:"Nombre", form_lname:"Apellido", form_phone:"Teléfono", form_email:"Correo electrónico",
+    form_service:"Tipo de servicio", form_lang:"Idioma requerido", form_date:"Fecha preferida",
+    form_format:"¿En persona o remoto?", form_notes:"Notas adicionales", form_submit:"Enviar solicitud",
+    footer_copy:"Idiomas, Interpretación & Eventos · Columbus, Ohio"
+  }
+};
+
+const langMeta = { en:{flag:'🇺🇸',label:'EN'}, fr:{flag:'🇫🇷',label:'FR'}, ht:{flag:'🇭🇹',label:'HT'}, es:{flag:'🇪🇸',label:'ES'} };
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  const t = T[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (t[k] !== undefined) el.innerHTML = t[k];
+  });
+  document.getElementById('current-lang-flag').textContent = langMeta[lang].flag;
+  document.getElementById('current-lang-label').textContent = langMeta[lang].label;
+  document.querySelectorAll('.lang-dropdown-item').forEach(item => {
+    item.classList.toggle('active', item.getAttribute('onclick') === "setLang('" + lang + "')");
+  });
+  document.documentElement.lang = lang;
+  closeLangDropdown();
+}
+
+function toggleLangDropdown() { document.getElementById('langSwitcher').classList.toggle('open'); }
+function closeLangDropdown() { document.getElementById('langSwitcher').classList.remove('open'); }
+document.addEventListener('click', e => { if (!document.getElementById('langSwitcher').contains(e.target)) closeLangDropdown(); });
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+
+const fadeEls = document.querySelectorAll('.fade-up');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+fadeEls.forEach(el => observer.observe(el));
+
+const fileIcons = { pdf:'📕', doc:'📘', docx:'📘', jpg:'🖼️', jpeg:'🖼️', png:'🖼️', txt:'📝', xlsx:'📊' };
+
+function handleFileSelect(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const ext = file.name.split('.').pop().toLowerCase();
+  const sizeKB = file.size / 1024;
+  const sizeMB = sizeKB / 1024;
+  document.getElementById('fileIcon').textContent = fileIcons[ext] || '📄';
+  document.getElementById('fileName').textContent = file.name;
+  document.getElementById('fileSize').textContent = sizeMB >= 1 ? sizeMB.toFixed(1) + ' MB' : Math.round(sizeKB) + ' KB';
+  document.getElementById('fileSelected').classList.add('visible');
+  document.getElementById('uploadZone').classList.add('has-file');
+}
+
+function removeFile() {
+  document.getElementById('fileInput').value = '';
+  document.getElementById('fileSelected').classList.remove('visible');
+  document.getElementById('uploadZone').classList.remove('has-file');
+}
+
+const zone = document.getElementById('uploadZone');
+zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+zone.addEventListener('drop', e => {
+  e.preventDefault();
+  zone.classList.remove('dragover');
+  const file = e.dataTransfer.files[0];
+  if (file) {
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    document.getElementById('fileInput').files = dt.files;
+    handleFileSelect(document.getElementById('fileInput'));
+  }
+});
+
+document.getElementById('docForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('docSubmitBtn');
+  const prog = document.getElementById('uploadProgress');
+  const bar = document.getElementById('progressBar');
+  btn.textContent = '...';
+  btn.disabled = true;
+  prog.classList.add('visible');
+  let pct = 0;
+  const iv = setInterval(() => { pct = Math.min(pct + Math.random() * 15, 85); bar.style.width = pct + '%'; }, 200);
+  try {
+    const res = await fetch(this.action, { method: 'POST', body: new FormData(this), headers: { 'Accept': 'application/json' } });
+    clearInterval(iv);
+    bar.style.width = '100%';
+    setTimeout(() => {
+      if (res.ok) {
+        document.getElementById('docRef').textContent = 'REF: RCMS-DOC-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+        document.getElementById('docFormView').style.display = 'none';
+        document.getElementById('docSuccess').classList.add('visible');
+      } else {
+        btn.textContent = T[currentLang].doc_submit;
+        btn.disabled = false;
+        prog.classList.remove('visible');
+        bar.style.width = '0%';
+      }
+    }, 400);
+  } catch(err) {
+    clearInterval(iv);
+    btn.textContent = T[currentLang].doc_submit;
+    btn.disabled = false;
+    prog.classList.remove('visible');
+    bar.style.width = '0%';
+  }
+});
+
+function resetDocForm() {
+  document.getElementById('docForm').reset();
+  removeFile();
+  document.getElementById('docSubmitBtn').textContent = T[currentLang].doc_submit;
+  document.getElementById('docSubmitBtn').disabled = false;
+  document.getElementById('uploadProgress').classList.remove('visible');
+  document.getElementById('progressBar').style.width = '0%';
+  document.getElementById('docFormView').style.display = 'block';
+  document.getElementById('docSuccess').classList.remove('visible');
+}
+
+document.getElementById('intakeForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('intakeSubmitBtn');
+  const success = document.getElementById('intakeSuccess');
+  btn.textContent = '...';
+  btn.disabled = true;
+  try {
+    const res = await fetch(this.action, { method: 'POST', body: new FormData(this), headers: { 'Accept': 'application/json' } });
+    if (res.ok) {
+      this.reset();
+      btn.style.display = 'none';
+      success.style.display = 'block';
+    } else {
+      btn.textContent = T[currentLang].form_submit;
+      btn.disabled = false;
+    }
+  } catch(err) {
+    btn.textContent = T[currentLang].form_submit;
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
